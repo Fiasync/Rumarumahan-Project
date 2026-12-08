@@ -1,4 +1,4 @@
-# RoomFit
+# Rumarumahan
 
 Simulator ukuran dan tata letak furnitur untuk memeriksa apakah sebuah perabot benar-benar muat di ruangan, lewat denah 2D dan lewat kamera AR. Proyek Tugas Besar Sistem Multimedia (CBK2CAB3).
 
