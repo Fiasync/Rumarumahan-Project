@@ -40,24 +40,6 @@ roomfit/
 └── .gitignore
 ```
 
-## Menjalankan di komputer
-
-Tidak perlu instal apa pun. Dari folder proyek, jalankan server lokal sederhana:
-
-```bash
-python3 -m http.server 8000
-```
-
-Lalu buka `http://localhost:8000`. Denah 2D dan pratinjau 3D sudah bisa dicoba. **Mode kamera AR membutuhkan HTTPS dan perangkat HP**, jadi uji lewat GitHub Pages (di bawah).
-
-## Deploy ke GitHub Pages
-
-1. Unggah semua isi folder ini ke repositori GitHub (berkas `index.html` harus berada di akar repo).
-2. Buka **Settings > Pages**.
-3. Pada *Build and deployment*, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu satu sampai dua menit. Alamatnya berbentuk `https://<username>.github.io/<nama-repo>/`.
-5. Buka alamat itu di Chrome (Android) atau Safari (iPhone) untuk mencoba AR.
-
 ## Teknologi
 
 - HTML, CSS, dan JavaScript biasa, tanpa framework dan tanpa proses build.
@@ -74,6 +56,3 @@ Lalu buka `http://localhost:8000`. Denah 2D dan pratinjau 3D sudah bisa dicoba. 
 - Bentuk model bawaan sederhana (dari balok).
 - Hanya file `.glb` yang didukung, bukan `.gltf` dengan berkas tekstur terpisah.
 
-## Anggota kelompok
-
-- (isi nama dan NIM)
