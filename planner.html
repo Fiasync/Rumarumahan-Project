@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>RoomFit - Denah 2D</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%8B%EF%B8%8F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <a href="index.html">Beranda</a><a href="planner.html">Denah 2D</a
+        ><a href="ar.html">AR kamera</a>
+      </nav>
+      <h1>Simulator Ukuran Furnitur</h1>
+      <p class="sub">
+        Cek apakah furnitur benar-benar muat, tanpa mengandalkan tampilan AR.
+        Semua ukuran dalam cm. Geser furnitur di denah untuk mengatur posisi.
+      </p>
+      <div class="grid">
+        <div class="stack">
+          <section class="card">
+            <h2>1. Ukuran ruangan</h2>
+            <div class="row">
+              <div>
+                <label for="rw">Lebar</label
+                ><input id="rw" type="number" value="400" min="100" />
+              </div>
+              <div>
+                <label for="rl">Panjang</label
+                ><input id="rl" type="number" value="350" min="100" />
+              </div>
+              <div>
+                <label for="rh">Tinggi plafon</label
+                ><input id="rh" type="number" value="270" min="150" />
+              </div>
+              <div>
+                <label for="dw">Lebar pintu</label
+                ><input id="dw" type="number" value="80" min="40" />
+              </div>
+            </div>
+            <p class="note">Tinggi pintu dianggap 200 cm.</p>
+          </section>
+          <section class="card stack">
+            <h2>2. Tambah furnitur</h2>
+            <div>
+              <label for="pre">Pilih contoh</label
+              ><select id="pre"></select>
+            </div>
+            <button id="addPre">Tambah ke denah</button>
+            <div class="row">
+              <div style="grid-column: 1/3">
+                <label for="cn">Atau ukuran sendiri: nama</label
+                ><input id="cn" placeholder="Contoh: Rak buku" />
+              </div>
+              <div>
+                <label for="cw">Lebar</label
+                ><input id="cw" type="number" min="5" />
+              </div>
+              <div>
+                <label for="cd">Dalam</label
+                ><input id="cd" type="number" min="5" />
+              </div>
+              <div>
+                <label for="ch">Tinggi</label
+                ><input id="ch" type="number" min="5" />
+              </div>
+            </div>
+            <button id="addCus" class="ghost">Tambah ukuran sendiri</button>
+          </section>
+          <section class="card stack">
+            <h2>3. Simulasi galat skala AR</h2>
+            <div>
+              <label for="err">Galat ukuran di AR: <b id="errv">0%</b></label
+              ><input
+                id="err"
+                type="range"
+                min="-15"
+                max="15"
+                value="0"
+                step="1"
+              />
+            </div>
+            <div id="arOut" class="note">
+              Pilih furnitur di denah, lalu geser slider. Garis putus-putus di
+              denah menunjukkan ukuran yang tampil di AR.
+            </div>
+          </section>
+        </div>
+        <div class="stack">
+          <section class="card">
+            <h2>Denah ruangan</h2>
+            <div id="wrap"><canvas id="cv"></canvas></div>
+            <p class="note">
+              Hijau: muat. Merah: bermasalah. Garis putus-putus: tampilan AR.
+              Celah biru di dinding bawah: pintu.
+            </p>
+          </section>
+          <section class="card stack">
+            <h2>Hasil pengecekan</h2>
+            <div id="sum"></div>
+            <div id="list" class="stack"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script src="js/utils.js"></script>
+    <script src="js/presets.js"></script>
+    <script src="js/planner.js"></script>
+  </body>
+</html>

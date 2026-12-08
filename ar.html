@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AR Furnitur Ukuran Asli — Spatial Studio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%8B%EF%B8%8F%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"
+    ></script>
+    <link rel="stylesheet" href="css/ar.css" />
+  </head>
+  <body>
+    <div class="studio-app">
+      <!-- Left Control Panel -->
+      <aside class="studio-sidebar">
+        <header class="studio-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                ></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">AR Furnitur Ukuran Asli</h1>
+              <p class="brand-sub">Studio Interior Spasial • Skala 1:1</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="themeBtn"
+            class="theme-toggle"
+            title="Ganti Tema Terang / Gelap"
+            aria-label="Ganti Tema Terang atau Gelap"
+          >
+            <svg
+              id="icoSun"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              hidden
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              id="icoMoon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </header>
+
+        <nav class="site-links">
+          <a href="index.html">Beranda</a><a href="planner.html">Denah 2D</a>
+        </nav>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs" role="tablist" aria-label="Menu Studio">
+          <button
+            type="button"
+            class="nav-tab active"
+            data-tab="tab-design"
+            role="tab"
+            aria-selected="true"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20h9"></path>
+              <path
+                d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+              ></path>
+            </svg>
+            Desain &amp; Ukuran
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-tab="tab-accuracy"
+            role="tab"
+            aria-selected="false"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"
+              ></path>
+              <path d="m14.5 12.5 2-2"></path>
+              <path d="m11.5 9.5 2-2"></path>
+              <path d="m8.5 6.5 2-2"></path>
+              <path d="m17.5 15.5 2-2"></path>
+            </svg>
+            Uji Akurasi
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-tab="tab-guide"
+            role="tab"
+            aria-selected="false"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Panduan AR
+          </button>
+        </nav>
+
+        <div class="sidebar-scroll">
+          <!-- TAB 1: Desain & Ukuran -->
+          <div id="tab-design" class="tab-pane" role="tabpanel">
+            <!-- Source Model Switch -->
+            <div class="section-block">
+              <span class="section-label">Sumber Model 3D</span>
+              <select id="src" class="sr-only-select" aria-hidden="true">
+                <option value="def">Perabotan bawaan (isi ukuran)</option>
+                <option value="up">Unggah file .glb sendiri</option>
+              </select>
+              <div
+                class="segmented"
+                role="group"
+                aria-label="Pilih sumber model"
+              >
+                <button type="button" class="seg-btn active" data-src="def">
+                  Perabotan Bawaan
+                </button>
+                <button type="button" class="seg-btn" data-src="up">
+                  Unggah File .GLB
+                </button>
+              </div>
+            </div>
+
+            <!-- Upload Box (#upbox) -->
+            <div id="upbox" class="upload-card" hidden>
+              <div>
+                <label for="fl">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="var(--acc)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  Pilih Berkas 3D (.glb)
+                </label>
+                <input
+                  id="fl"
+                  type="file"
+                  accept=".glb,model/gltf-binary"
+                  style="margin-top: 6px"
+                />
+              </div>
+              <p class="note" id="nat">
+                Pilih file .glb. Ukuran asli model akan ditampilkan di sini.
+              </p>
+              <button type="button" id="fit" class="btn-ghost">
+                Skalakan model ke ukuran di bawah
+              </button>
+            </div>
+
+            <!-- Default Procedural Box (#defbox) -->
+            <div id="defbox" class="tab-pane" style="gap: 16px">
+              <!-- Visual Shape Cards -->
+              <div class="section-block">
+                <span class="section-label">Jenis Bentuk</span>
+                <select id="ty" class="sr-only-select" aria-hidden="true">
+                  <option value="sofa">Sofa</option>
+                  <option value="table">Meja</option>
+                  <option value="bed">Kasur</option>
+                  <option value="wardrobe">Lemari</option>
+                  <option value="chair">Kursi</option>
+                  <option value="box">Kotak polos</option>
+                </select>
+                <div class="shape-grid" id="shapeGrid">
+                  <button
+                    type="button"
+                    class="shape-card active"
+                    data-ty="sofa"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"></path>
+                      <path
+                        d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"
+                      ></path>
+                      <path d="M4 18v2"></path>
+                      <path d="M20 18v2"></path>
+                    </svg>
+                    Sofa
+                  </button>
+                  <button type="button" class="shape-card" data-ty="table">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 7h18"></path>
+                      <path d="M3 10h18"></path>
+                      <path d="M5 10v9"></path>
+                      <path d="M19 10v9"></path>
+                    </svg>
+                    Meja
+                  </button>
+                  <button type="button" class="shape-card" data-ty="bed">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M2 4v16"></path>
+                      <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+                      <path d="M2 17h20"></path>
+                      <path d="M6 8v9"></path>
+                    </svg>
+                    Kasur
+                  </button>
+                  <button type="button" class="shape-card" data-ty="wardrobe">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                      <line x1="12" y1="3" x2="12" y2="21"></line>
+                      <line x1="9" y1="11" x2="9" y2="13"></line>
+                      <line x1="15" y1="11" x2="15" y2="13"></line>
+                    </svg>
+                    Lemari
+                  </button>
+                  <button type="button" class="shape-card" data-ty="chair">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 4v9h10"></path>
+                      <path d="M7 13v7"></path>
+                      <path d="M17 13v7"></path>
+                      <path d="M7 8h8"></path>
+                    </svg>
+                    Kursi
+                  </button>
+                  <button type="button" class="shape-card" data-ty="box">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                      ></path>
+                      <polyline
+                        points="3.27 6.96 12 12.01 20.73 6.96"
+                      ></polyline>
+                      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    Kotak
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preset Chips -->
+              <div class="section-block">
+                <span class="section-label">Contoh Cepat</span>
+                <select
+                  id="pre"
+                  class="sr-only-select"
+                  aria-hidden="true"
+                ></select>
+                <div class="preset-chips" id="presetChips"></div>
+              </div>
+            </div>
+
+            <!-- Precision Dimension Controls -->
+            <div class="section-block">
+              <span class="section-label">
+                <span>Dimensi Presisi (1:1)</span>
+                <span
+                  style="
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 0.68rem;
+                  "
+                  >5–1000 cm</span
+                >
+              </span>
+              <div class="dim-stack">
+                <!-- Width (#w) -->
+                <div class="dim-card">
+                  <div class="dim-top">
+                    <label for="w">Lebar (X)</label>
+                    <div class="stepper-group">
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="w"
+                        data-delta="-5"
+                      >
+                        -5
+                      </button>
+                      <div class="dim-input-wrap">
+                        <input
+                          id="w"
+                          type="number"
+                          min="5"
+                          max="1000"
+                          value="210"
+                        />
+                        <span class="dim-unit">cm</span>
+                      </div>
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="w"
+                        data-delta="5"
+                      >
+                        +5
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    class="dim-slider"
+                    id="w-range"
+                    min="5"
+                    max="400"
+                    value="210"
+                    aria-label="Slider Lebar"
+                  />
+                </div>
+
+                <!-- Depth (#d) -->
+                <div class="dim-card">
+                  <div class="dim-top">
+                    <label for="d">Dalam / Kedalaman (Z)</label>
+                    <div class="stepper-group">
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="d"
+                        data-delta="-5"
+                      >
+                        -5
+                      </button>
+                      <div class="dim-input-wrap">
+                        <input
+                          id="d"
+                          type="number"
+                          min="5"
+                          max="1000"
+                          value="90"
+                        />
+                        <span class="dim-unit">cm</span>
+                      </div>
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="d"
+                        data-delta="5"
+                      >
+                        +5
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    class="dim-slider"
+                    id="d-range"
+                    min="5"
+                    max="400"
+                    value="90"
+                    aria-label="Slider Dalam"
+                  />
+                </div>
+
+                <!-- Height (#h) -->
+                <div class="dim-card">
+                  <div class="dim-top">
+                    <label for="h">Tinggi (Y)</label>
+                    <div class="stepper-group">
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="h"
+                        data-delta="-5"
+                      >
+                        -5
+                      </button>
+                      <div class="dim-input-wrap">
+                        <input
+                          id="h"
+                          type="number"
+                          min="5"
+                          max="1000"
+                          value="85"
+                        />
+                        <span class="dim-unit">cm</span>
+                      </div>
+                      <button
+                        type="button"
+                        class="step-btn"
+                        data-target="h"
+                        data-delta="5"
+                      >
+                        +5
+                      </button>
+                    </div>
+                  </div>
+                  <input
+                    type="range"
+                    class="dim-slider"
+                    id="h-range"
+                    min="5"
+                    max="400"
+                    value="85"
+                    aria-label="Slider Tinggi"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Interior Color Palette & Picker (keeps #col direct parentNode for setMode toggle) -->
+            <div class="section-block" id="colorSection">
+              <span class="section-label">Warna Material</span>
+              <div class="color-row">
+                <div class="swatch-list" id="swatchList">
+                  <button
+                    type="button"
+                    class="swatch-btn active"
+                    data-hex="#3d6ea8"
+                    style="background: #3d6ea8"
+                    title="Biru Nordic"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#8a5a3c"
+                    style="background: #8a5a3c"
+                    title="Cokelat Walnut"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#b08d62"
+                    style="background: #b08d62"
+                    title="Kayu Oak"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#6b7f5a"
+                    style="background: #6b7f5a"
+                    title="Hijau Sage"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#b85d43"
+                    style="background: #b85d43"
+                    title="Terakota"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#363d44"
+                    style="background: #363d44"
+                    title="Abu Slate"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#d8cfc2"
+                    style="background: #d8cfc2"
+                    title="Krem Linen"
+                  ></button>
+                  <button
+                    type="button"
+                    class="swatch-btn"
+                    data-hex="#cfd5da"
+                    style="background: #cfd5da"
+                    title="Perak Metalik"
+                  ></button>
+                </div>
+                <label
+                  class="custom-color-trigger"
+                  for="col"
+                  title="Pilih warna kustom"
+                >
+                  <span id="colHexLabel">#3D6EA8</span>
+                  <input id="col" type="color" value="#3d6ea8" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Primary Rebuild Button (#go) -->
+            <button type="button" id="go" class="btn-primary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
+                ></path>
+                <path d="M3 3v5h5"></path>
+                <path
+                  d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"
+                ></path>
+                <path d="M16 16h5v5"></path>
+              </svg>
+              Perbarui Model 3D
+            </button>
+
+            <!-- Status Box (#st) -->
+            <div id="st" class="msg">Menyiapkan model…</div>
+          </div>
+
+          <!-- TAB 2: Uji Akurasi AR -->
+          <div id="tab-accuracy" class="tab-pane" role="tabpanel" hidden>
+            <div class="calib-card">
+              <span class="section-label">Kalibrasi Meteran vs AR</span>
+              <p class="note">
+                Bandingkan ukuran asli dari meteran fisik dengan jarak yang
+                terbaca di tampilan AR (misalnya antara dua tepi furnitur yang
+                ditandai), lalu catat hasilnya.
+              </p>
+              <div class="calib-inputs">
+                <div class="field-box">
+                  <label for="er">Asli (cm)</label>
+                  <input id="er" type="number" min="1" placeholder="210" />
+                </div>
+                <div class="field-box">
+                  <label for="ea">Terbaca di AR (cm)</label>
+                  <input id="ea" type="number" min="1" placeholder="208" />
+                </div>
+              </div>
+              <button type="button" id="ec" class="btn-primary">
+                Catat Hasil
+              </button>
+            </div>
+            <div id="log"></div>
+          </div>
+
+          <!-- TAB 3: Panduan AR -->
+          <div id="tab-guide" class="tab-pane" role="tabpanel" hidden>
+            <div class="section-block">
+              <span class="section-label">Langkah Penempatan di Ruangan</span>
+              <ol class="timeline">
+                <li>
+                  Buka halaman ini di browser
+                  <strong>Chrome (Android)</strong> atau
+                  <strong>Safari (iPhone)</strong>.
+                </li>
+                <li>
+                  Tekan tombol <strong>Lihat di Ruangan Saya (AR)</strong> di
+                  bagian bawah kanvas 3D, lalu izinkan akses kamera.
+                </li>
+                <li>
+                  Arahkan kamera HP ke permukaan lantai dan gerakkan perlahan
+                  memutar hingga bidang lantai terdeteksi.
+                </li>
+                <li>
+                  Ketuk layar pada lantai untuk menaruh furnitur skala 1:1, lalu
+                  seret untuk memposisikannya.
+                </li>
+                <li>
+                  Ukur ruang kosong di sekitar furnitur memakai meteran fisik
+                  dan bandingkan dengan tepi model 3D.
+                </li>
+              </ol>
+            </div>
+
+            <div class="tip-box">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <div>
+                <strong>Tips Deteksi Lantai Akurat:</strong><br />
+                Pastikan pencahayaan ruangan cukup terang dan hindari permukaan
+                lantai yang terlalu polos atau mengilap memantulkan cahaya
+                (seperti keramik putih polos tanpa nat) agar sensor pelacakan
+                spasial bekerja optimal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main 3D Stage -->
+      <section class="studio-stage" aria-label="Panggung Pratinjau 3D">
+        <!-- Floating Top HUD -->
+        <div class="stage-hud-top">
+          <div class="hud-glass hud-spec">
+            <div class="hud-spec-row">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="hud-dim-text" id="hudDimText">210 × 90 × 85 cm</span>
+              <span class="hud-scale-badge">SKALA 1:1 ASLI</span>
+            </div>
+            <div class="hud-footprint" id="hudFootprint">
+              Luas tapak lantai: 1,89 m²
+            </div>
+          </div>
+
+          <div
+            class="hud-glass cam-pills"
+            role="group"
+            aria-label="Sudut Kamera Cepat"
+          >
+            <button
+              type="button"
+              class="cam-btn active"
+              data-orbit="35deg 68deg auto"
+            >
+              Isometrik
+            </button>
+            <button type="button" class="cam-btn" data-orbit="0deg 78deg auto">
+              Depan
+            </button>
+            <button type="button" class="cam-btn" data-orbit="90deg 78deg auto">
+              Samping
+            </button>
+            <button type="button" class="cam-btn" data-orbit="0deg 0deg auto">
+              Atas
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Model Viewer -->
+        <model-viewer
+          id="mv"
+          alt="Model 3D furnitur sesuai ukuran yang diisi"
+          ar
+          ar-modes="webxr quick-look"
+          ar-scale="auto"
+          ar-placement="floor"
+          camera-controls
+          camera-orbit="35deg 68deg auto"
+          touch-action="pan-y"
+          shadow-intensity="1"
+          environment-image="neutral"
+        >
+          <button id="arbtn" slot="ar-button">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <path d="M12 7.5l4.5 2.5v5L12 17.5 7.5 15v-5L12 7.5z"></path>
+              <polyline points="7.5 10 12 12.5 16.5 10"></polyline>
+              <line x1="12" y1="17.5" x2="12" y2="12.5"></line>
+            </svg>
+            Lihat di Ruangan Saya (AR)
+          </button>
+        </model-viewer>
+
+        <!-- Bottom AR Gesture Bar -->
+        <div class="stage-footer-bar">
+          <label class="switch-wrap" for="sc">
+            <input type="checkbox" id="sc" checked />
+            <span>Izinkan ubah ukuran di AR (cubit dua jari)</span>
+          </label>
+
+          <div class="gesture-tooltip" tabindex="0" aria-label="Info gestur AR">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span class="gesture-hint-label">Gestur AR</span>
+            <div class="gesture-tooltip-pop">
+              Di mode AR: seret satu jari untuk menggeser, putar dua jari untuk
+              memutar, cubit dua jari untuk memperbesar atau memperkecil. Kalau
+              ubah ukuran dimatikan, model tetap berukuran asli 1:1.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="js/utils.js"></script>
+    <script src="js/presets.js"></script>
+    <script src="js/glb-builder.js"></script>
+    <script src="js/ar.js"></script>
+  </body>
+</html>

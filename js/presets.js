@@ -1,0 +1,45 @@
+/* Daftar furnitur contoh. Ukuran dalam cm. "type" = bentuk model 3D (lihat glb-builder.js). */
+var PRESETS = [
+  {
+    name: "Sofa 3 dudukan",
+    type: "sofa",
+    w: 210,
+    d: 90,
+    h: 85,
+    color: "#3d6ea8",
+  },
+  {
+    name: "Kasur queen",
+    type: "bed",
+    w: 160,
+    d: 200,
+    h: 100,
+    color: "#8a5a3c",
+  },
+  {
+    name: "Lemari 2 pintu",
+    type: "wardrobe",
+    w: 100,
+    d: 55,
+    h: 200,
+    color: "#b08d62",
+  },
+  { name: "Meja makan", type: "table", w: 140, d: 80, h: 75, color: "#9c7248" },
+  {
+    name: "Meja belajar",
+    type: "table",
+    w: 120,
+    d: 60,
+    h: 75,
+    color: "#a98353",
+  },
+  { name: "Kursi makan", type: "chair", w: 45, d: 45, h: 90, color: "#6b7f5a" },
+  {
+    name: "Kulkas 2 pintu",
+    type: "box",
+    w: 60,
+    d: 65,
+    h: 170,
+    color: "#cfd5da",
+  },
+];
